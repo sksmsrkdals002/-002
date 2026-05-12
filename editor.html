@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>탄막 패턴 에디터</title>
+  <link rel="stylesheet" href="/src/styles/editor.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="editor-header">
+      <h1>🎯 탄막 패턴 에디터</h1>
+      <div class="header-actions">
+        <a href="/" class="btn-back">← 게임으로</a>
+        <button id="btn-export" class="btn-primary">JSON 내보내기</button>
+        <button id="btn-import-json" class="btn-secondary">JSON 불러오기</button>
+        <input type="file" id="import-json-file" accept=".json" style="display:none" />
+      </div>
+    </header>
+
+    <div class="editor-body">
+
+      <!-- LEFT: Pattern metadata + wave list -->
+      <aside class="panel panel-left">
+        <section class="meta-section">
+          <h2>패턴 정보</h2>
+          <label>ID <input id="pat-id" type="text" value="my_pattern" /></label>
+          <label>이름 <input id="pat-name" type="text" value="새 패턴" /></label>
+          <label>지속시간 (ms) <input id="pat-duration" type="number" value="4000" step="500" min="1000" /></label>
+        </section>
+
+        <section class="wave-list-section">
+          <div class="wave-list-header">
+            <h2>웨이브 목록</h2>
+            <button id="btn-add-wave" class="btn-sm">+ 추가</button>
+          </div>
+          <ul id="wave-list"></ul>
+        </section>
+      </aside>
+
+      <!-- CENTER: Canvas preview + timeline -->
+      <main class="panel panel-center">
+        <div class="canvas-toolbar">
+          <button id="btn-play"  class="btn-play">▶ 미리보기</button>
+          <button id="btn-stop"  class="btn-stop" disabled>■ 정지</button>
+          <span id="preview-time" class="preview-time">0.0s</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="preview-canvas" width="480" height="480"></canvas>
+          <!-- hitbox overlay canvas — same size, drawn on top -->
+          <canvas id="hitbox-canvas" width="480" height="480"></canvas>
+        </div>
+
+        <!-- Background image upload -->
+        <div class="bg-upload-row">
+          <label class="btn-secondary" for="bg-upload">🖼 배경 이미지 업로드</label>
+          <input type="file" id="bg-upload" accept="image/*" style="display:none" />
+          <button id="btn-clear-bg" class="btn-sm danger">배경 제거</button>
+          <span class="hint">이미지를 업로드하면 캔버스 배경으로 표시됩니다</span>
+        </div>
+
+        <!-- Hitbox painter -->
+        <div class="hitbox-toolbar">
+          <span class="hint">히트박스 그리기:</span>
+          <button id="tool-circle"  class="tool-btn active" data-tool="circle">⬤ 원</button>
+          <button id="tool-rect"    class="tool-btn" data-tool="rect">▬ 사각</button>
+          <button id="tool-erase"   class="tool-btn" data-tool="erase">✕ 지우개</button>
+          <button id="btn-clear-hb" class="btn-sm danger">히트박스 전체 삭제</button>
+          <label>크기 <input id="hb-size" type="range" min="4" max="60" value="16" /></label>
+          <span id="hb-size-val">16</span>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline-wrap">
+          <canvas id="timeline-canvas" width="480" height="60"></canvas>
+        </div>
+      </main>
+
+      <!-- RIGHT: Selected wave properties -->
+      <aside class="panel panel-right">
+        <h2>웨이브 속성</h2>
+        <div id="wave-props">
+          <div class="no-select">웨이브를 선택하세요</div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script type="module" src="/src/editor/main.ts"></script>
+</body>
+</html>

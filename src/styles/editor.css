@@ -1,0 +1,221 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #080816;
+  color: #ccd;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 13px;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.editor-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #0d0d22;
+  border-bottom: 1px solid #2a2a5a;
+  flex-shrink: 0;
+}
+.editor-header h1 { font-size: 15px; color: #99aaff; flex: 1; }
+.header-actions { display: flex; gap: 8px; }
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.editor-body {
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+}
+
+.panel {
+  background: #0a0a1c;
+  border-right: 1px solid #1a1a3a;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.panel-right { border-right: none; border-left: 1px solid #1a1a3a; }
+.panel-center {
+  border-right: none;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+h2 { font-size: 11px; color: #6666aa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn-primary {
+  background: #3344aa; color: #fff;
+  border: none; border-radius: 4px;
+  padding: 5px 12px; cursor: pointer; font: inherit;
+}
+.btn-primary:hover { background: #4455cc; }
+
+.btn-secondary {
+  background: #1a1a3a; color: #99aaff;
+  border: 1px solid #3344aa; border-radius: 4px;
+  padding: 5px 10px; cursor: pointer; font: inherit;
+}
+.btn-secondary:hover { background: #22225a; }
+
+.btn-sm {
+  background: #131328; color: #8899cc;
+  border: 1px solid #2a2a5a; border-radius: 3px;
+  padding: 3px 8px; cursor: pointer; font: inherit; font-size: 11px;
+}
+.btn-sm:hover { background: #1e1e42; }
+.btn-sm.danger { color: #ff6666; border-color: #552222; }
+.btn-sm.danger:hover { background: #2a1010; }
+
+.btn-back {
+  color: #6677bb; text-decoration: none; font: inherit; font-size: 12px;
+  padding: 4px 8px; border: 1px solid #2a2a5a; border-radius: 4px;
+}
+.btn-back:hover { color: #99aaff; }
+
+/* ── Play / Stop ─────────────────────────────────────────────────────────── */
+.canvas-toolbar {
+  display: flex; align-items: center; gap: 8px; width: 480px;
+}
+.btn-play {
+  background: #225522; color: #88ff88;
+  border: 1px solid #336633; border-radius: 4px;
+  padding: 4px 14px; cursor: pointer; font: inherit;
+}
+.btn-play:disabled { opacity: 0.4; cursor: default; }
+.btn-play:not(:disabled):hover { background: #2d7a2d; }
+.btn-stop {
+  background: #552222; color: #ff8888;
+  border: 1px solid #663333; border-radius: 4px;
+  padding: 4px 14px; cursor: pointer; font: inherit;
+}
+.btn-stop:disabled { opacity: 0.4; cursor: default; }
+.btn-stop:not(:disabled):hover { background: #7a2d2d; }
+.preview-time { margin-left: auto; color: #6677aa; font-size: 12px; }
+
+/* ── Canvas stack ────────────────────────────────────────────────────────── */
+.canvas-wrap {
+  position: relative;
+  width: 480px; height: 480px;
+  border: 2px solid #2a2a6a;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.canvas-wrap canvas {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+#preview-canvas  { z-index: 1; }
+#hitbox-canvas   { z-index: 2; cursor: crosshair; }
+
+/* ── Background / hitbox rows ────────────────────────────────────────────── */
+.bg-upload-row, .hitbox-toolbar {
+  display: flex; align-items: center; gap: 8px;
+  width: 480px; flex-wrap: wrap;
+}
+.hint { color: #44446a; font-size: 11px; }
+
+.tool-btn {
+  background: #131328; color: #8899cc;
+  border: 1px solid #2a2a5a; border-radius: 3px;
+  padding: 3px 8px; cursor: pointer; font: inherit; font-size: 11px;
+}
+.tool-btn.active { background: #1e1e52; border-color: #5566cc; color: #aabbff; }
+
+input[type="range"] { width: 70px; accent-color: #5566cc; }
+
+/* ── Timeline ────────────────────────────────────────────────────────────── */
+.timeline-wrap {
+  width: 480px; border: 1px solid #1a1a3a; border-radius: 4px; overflow: hidden;
+}
+#timeline-canvas { display: block; width: 100%; }
+
+/* ── Wave list ───────────────────────────────────────────────────────────── */
+.wave-list-header { display: flex; align-items: center; justify-content: space-between; }
+
+#wave-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+.wave-item {
+  display: flex; align-items: center; gap: 6px;
+  background: #0f0f28; border: 1px solid #1a1a3a; border-radius: 4px;
+  padding: 5px 8px; cursor: pointer;
+}
+.wave-item:hover { background: #141436; border-color: #2a2a5a; }
+.wave-item.selected { background: #181850; border-color: #4455bb; }
+
+.wave-badge {
+  width: 18px; height: 18px; border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: bold; color: #000; flex-shrink: 0;
+}
+.wave-label { flex: 1; font-size: 11px; }
+.wave-del {
+  background: none; border: none; color: #553333; cursor: pointer; font-size: 11px; padding: 0 2px;
+}
+.wave-del:hover { color: #ff5555; }
+
+/* ── Metadata section ────────────────────────────────────────────────────── */
+.meta-section { display: flex; flex-direction: column; gap: 6px; }
+.meta-section label {
+  display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #6677aa;
+}
+.meta-section input {
+  background: #0d0d22; border: 1px solid #2a2a5a; border-radius: 3px;
+  color: #ccd; padding: 3px 6px; font: inherit;
+}
+
+/* ── Wave props panel ────────────────────────────────────────────────────── */
+.no-select { color: #444466; font-size: 12px; }
+
+.prop-grid { display: flex; flex-direction: column; gap: 6px; }
+
+.prop-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px; font-size: 11px; color: #8899cc;
+}
+.prop-row span { flex: 1; }
+.prop-row input[type="number"],
+.prop-row select {
+  width: 90px; background: #0d0d22; border: 1px solid #2a2a5a;
+  border-radius: 3px; color: #ccd; padding: 3px 6px; font: inherit;
+}
+.prop-row input[type="color"] { width: 40px; height: 22px; border: none; cursor: pointer; background: none; }
+.check-row input[type="checkbox"] { width: auto; }
+
+.prop-section-title {
+  font-size: 10px; color: #44446a; text-transform: uppercase; letter-spacing: 1px;
+  margin-top: 6px; border-top: 1px solid #1a1a3a; padding-top: 6px;
+}
+
+/* ── Angle dial ──────────────────────────────────────────────────────────── */
+.angle-wrap {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 0; transition: opacity 0.15s;
+}
+.angle-dial {
+  cursor: crosshair; border-radius: 50%;
+  border: 1px solid #2a2a5a; flex-shrink: 0;
+  width: 80px; height: 80px;
+}
+.angle-inputs {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.angle-inputs input[type="number"] {
+  width: 68px; background: #0d0d22; border: 1px solid #2a2a5a;
+  border-radius: 3px; color: #ffdd00; padding: 3px 6px; font: inherit; font-size: 13px;
+}
+.angle-unit { color: #6677aa; font-size: 11px; margin-top: -2px; }
+.angle-hint { color: #333360; font-size: 9px; line-height: 1.4; }

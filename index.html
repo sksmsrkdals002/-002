@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eternal Loop — Dark Fantasy Roguelike</title>
+  <link rel="stylesheet" href="/src/styles/main.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: SHOP
+══════════════════════════════════════════════ -->
+<div id="screen-shop" class="screen hidden">
+  <h1 class="screen-title">⚔ ETERNAL LOOP ⚔</h1>
+  <div class="shop-hud">
+    <span>💰 보유 골드: <strong id="shop-gold">0</strong>G</span>
+  </div>
+  <div id="shop-grid" class="shop-grid"></div>
+  <button id="shop-start-btn" class="primary-btn">전투 시작 ▶</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: BATTLE
+══════════════════════════════════════════════ -->
+<div id="screen-battle" class="screen hidden">
+
+  <!-- HP vignette (no numbers shown — only visual redness) -->
+  <div id="hp-vignette"></div>
+
+  <!-- HUD bar -->
+  <div id="hud-bar">
+    <span id="hud-wave">Wave 1</span>
+    <span id="hud-gold">0G</span>
+  </div>
+
+  <!-- Emotion display -->
+  <div id="emotion-panel">
+    <span id="emotion-icon">😐</span>
+    <span id="emotion-name">평온</span>
+    <div id="emotion-bar-track">
+      <div id="emotion-bar-fill"></div>
+    </div>
+    <span id="emotion-desc" class="emotion-desc"></span>
+  </div>
+
+  <!-- Enemy area -->
+  <div id="enemy-container"></div>
+
+  <!-- Target selector (multi-monster waves) -->
+  <div id="target-bar" style="display:none"></div>
+
+  <!-- Turn indicator -->
+  <div id="turn-indicator">준비 중…</div>
+
+  <!-- Battle log -->
+  <div id="battle-log" aria-live="polite"></div>
+
+  <!-- Player sprite area (NO HP numbers) -->
+  <div id="player-area">
+    <div class="character-name">영웅</div>
+    <div id="player-sprite" class="character-sprite">🗡️</div>
+    <div id="player-status-hint">← 화면의 붉은 기운이 당신의 상태다</div>
+  </div>
+
+  <!-- Action tabs -->
+  <div id="action-tabs">
+    <button class="tab-btn active" data-tab="attack">⚔ 공격</button>
+    <button class="tab-btn"        data-tab="action">💭 행동</button>
+    <button class="tab-btn"        data-tab="item"  >🎒 아이템</button>
+  </div>
+
+  <!-- Tab panels -->
+  <div id="action-panel">
+
+    <div id="tab-attack" class="action-tab">
+      <button class="action-btn" id="btn-attack" disabled>
+        <span class="btn-name">⚔ 공격</span>
+        <span class="btn-sub">물리 타격</span>
+      </button>
+      <button class="action-btn" id="btn-power-strike" disabled>
+        <span class="btn-name">💥 강타</span>
+        <span class="btn-sub" id="cd-power-strike">Ready</span>
+      </button>
+      <button class="action-btn" id="btn-healing-wave" disabled>
+        <span class="btn-name">✨ 치유파동</span>
+        <span class="btn-sub" id="cd-healing-wave">Ready</span>
+      </button>
+    </div>
+
+    <div id="tab-action" class="action-tab hidden">
+      <button class="action-btn" id="btn-meditate" disabled>
+        <span class="btn-name">🧘 명상</span>
+        <span class="btn-sub">공포/분노 → 집중/평온</span>
+      </button>
+      <button class="action-btn" id="btn-provoke" disabled>
+        <span class="btn-name">😤 도발</span>
+        <span class="btn-sub">→ 분노 (공격↑/방어↓)</span>
+      </button>
+      <button class="action-btn" id="btn-pray" disabled>
+        <span class="btn-name">🙏 기도</span>
+        <span class="btn-sub">→ 희망 (전스탯↑ + 재생)</span>
+      </button>
+      <button class="action-btn" id="btn-observe" disabled>
+        <span class="btn-name">👁 관찰</span>
+        <span class="btn-sub">다음 공격 +60%</span>
+      </button>
+      <button class="action-btn" id="btn-defend" disabled>
+        <span class="btn-name">🛡 방어 자세</span>
+        <span class="btn-sub">이번 피해 -50%</span>
+      </button>
+    </div>
+
+    <div id="tab-item" class="action-tab hidden">
+      <!-- Populated dynamically by BattleUI -->
+    </div>
+
+  </div><!-- /action-panel -->
+
+  <!-- Bullet-hell overlay -->
+  <div id="bullet-overlay" class="hidden">
+    <div id="bullet-header">⚡ 탄막을 피하라! (←↑↓→ 또는 WASD)</div>
+    <canvas id="bullet-canvas"></canvas>
+  </div>
+
+</div><!-- /screen-battle -->
+
+<!-- ══════════════════════════════════════════════
+     RESULT OVERLAY
+══════════════════════════════════════════════ -->
+<div id="result-overlay">
+  <div id="result-title">VICTORY</div>
+  <div id="result-subtitle"></div>
+  <div id="result-stats"></div>
+  <button id="restart-btn">다시 도전</button>
+</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
